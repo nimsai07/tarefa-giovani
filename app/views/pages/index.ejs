@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Modelo App Node </title>
+</head>
+
+<body>
+   <h1>Select na tabela</h1>
+    <table>
+        <caption>tarefas</caption>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Tarefa</th>
+                <th>Prazo</th>
+                <th>Situação</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        <%
+            if(linhasTabela){
+                linhasTabela.forEach( (item)=>{      
+        %>
+            <tr>
+                <td><%= item.id_tarefa %></td>
+                <td><%= item.nome_tarefa %></td>
+                <td><%= item.prazo_tarefa %></td>
+                <td><%= item.situacao_tarefa %></td>
+                <td><%= item.status_tarefa %></td>
+            </tr>         
+        <%
+                });
+            }else{
+        %>    
+          <tr colspan="4">
+            <td>Sem tarefas para exibir</td>
+          </tr>    
+        <%
+            }
+        %>
+        </tbody>    
+    </table>
+
+</body>
+
+</html>
+
+<!-- moment  usar para formatar a data em pt-br -->
